@@ -89,6 +89,14 @@ def world_pos(name):
     return (x, y, z), rotated
 
 
+def i3d_attr(name, attr):
+    """An attribute of the i3d node `name` (translation/rotation default to 0 0 0), None if there is no such node."""
+    node = next((n for n in SCENE.iter() if n.get("name") == name), None)
+    if node is None:
+        return None
+    return node.get(attr) or "0 0 0"
+
+
 def lua_const(name):
     m = re.search(r"^RoadsideStand\.%s\s*=\s*\"([A-Z_]+)\"" % name, LUA, re.M)
     return m.group(1) if m else None
@@ -328,7 +336,11 @@ def test_gates_and_doors():
         check(sorted(abs(x) for x in xs) == [1.186, 1.186] and xs[0] == -xs[1]
               and all(s.split()[1:] == ["0", "0"] for s in starts),
               "PLACE-300 gate%02d's doors start 1.186 m apart in opposite directions" % n)
-        check(ends == [(1.0, "0 0 0"), (1.0, "0 0 0")], "PLACE-300 gate%02d's doors end closed at 0 0 0" % n)
+        check(ends == [(1.0, "0 0 0"), (1.0, "0 0 0")], "PLACE-300 gate%02d's doors end at 0 0 0" % n)
+        check([keyframes(p)[0][0] for p in parts] == [0.0, 0.0]
+              and [i3d_attr(p.get("node"), "translation") for p in parts] == starts,
+              "PLACE-300 gate%02d's animation starts where the i3d places the doors: %s vs %s"
+              % (n, starts, [i3d_attr(p.get("node"), "translation") for p in parts]))
     for n, sign in ((1, -1), (2, 1)):
         a = anim("door%02d" % n)
         if a is None:
@@ -339,6 +351,8 @@ def test_gates_and_doors():
         check(parts.get("door%02d" % n) == [(0.25, "0 0 0"), (1.25, "0 95 0")], "PLACE-310 door%02d swings 95 degrees" % n)
         check(parts.get("door%02dOpener" % n) == [(0.0, "0 0 0"), (0.25, "0 0 %d" % (sign * 25)), (0.75, "0 0 0")],
               "PLACE-310 door%02d's handle turns %+d degrees and back" % (n, sign * 25))
+        check(i3d_attr("door%02d" % n, "rotation") == "0 0 0" and i3d_attr("door%02dOpener" % n, "rotation") == "0 0 0",
+              "PLACE-310 door%02d and its handle start where the i3d places them (no rotation)" % n)
     for a in objs:
         sid = a.get("saveId")
         c = a.find("controls")

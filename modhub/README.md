@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Roadside Stand |
 | Title German | Verkaufsstand am Straßenrand |
 | Title French | Stand de vente en bord de route |
-| Version | `1` `0` `0` `3` |
+| Version | `1` `0` `0` `6` |
 | Author | DTM Mods, Fennell |
 | Manufacturer | Lizard |
 | Category 1 | Placeable > Selling Points |

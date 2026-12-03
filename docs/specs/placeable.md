@@ -30,10 +30,13 @@ i3d mappings; what it buys is the SELL area.
   props (`farmersMarketUSProps.i3d`) at `props`.
 
 ## Gates and doors
-- **PLACE-300** Four sliding gates, `gate01` to `gate04`, each have a left and a right door that slide 1.186 m in
-  opposite directions to close, over 3.5 seconds.
-- **PLACE-310** Two swinging doors, `door01` and `door02`, each swing 95 degrees over 1.5 seconds, while their handle
-  (`door01Opener`, `door02Opener`) turns 25 degrees (door01 -25, door02 +25) and back.
+- **PLACE-300** Four sliding gates, `gate01` to `gate04`, each move a left and a right door over 3.5 seconds: the
+  animation starts with the doors where the i3d places them, 1.186 m to opposite sides on x, and ends with both at
+  0 0 0, so the two doors slide 1.186 m in opposite directions.
+- **PLACE-310** Two swinging doors, `door01` and `door02`, each have an animation of 1.5 seconds whose keyframes turn
+  the door about Y from 0 degrees (key time 0.25) to 95 degrees (key time 1.25), while its handle (`door01Opener`,
+  `door02Opener`) turns 25 degrees (door01 -25, door02 +25) at key time 0.25 and back at 0.75. The door and the handle
+  start where the i3d places them (no rotation).
 - **PLACE-320** Every gate and door opens and closes at its own trigger (`triggerGate01` to `triggerGate04`,
   `triggerDoor01`, `triggerDoor02`) with the game's hand tool action (`ACTIVATE_HANDTOOL`) and the game's texts
   `action_openGate` and `action_closeGate`.

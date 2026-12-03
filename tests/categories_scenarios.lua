@@ -240,6 +240,18 @@ do
           "CAT-014 names the game doesn't know are skipped, the others are still added")
 end
 
+do
+    -- a fill type without a name (in the list, sellable, named by no other source): the name patterns skip it
+    local w = standardWorld()
+    local i = #w.list + 1
+    w.list[i] = {index = i, name = nil, pricePerLiter = 0.5}
+    w.fillTypes[i] = w.list[i]
+    useWorld(w)
+    local ok, err = pcall(RoadsideStand.updateCategories)
+    check(ok and w.members[w.categoryByName[CROPS]][i] == nil and count(w, CROPS) == #CROP_NAMES and #logs("info") == 1,
+          "CAT-015 a fill type without a name is skipped by the name patterns, without an error: " .. tostring(err))
+end
+
 -- ------------------------------------------------------------------------------------------- CAT-016 no fruit manager
 do
     local w = standardWorld()
@@ -309,6 +321,7 @@ do
     check(has(w, CROPS, "MOD_CLOVER"), "CAT-071 a mod's clover loaded after the first build is taken")
     check(has(w, CROPS, "MOD_FRUIT"), "CAT-071 a fruit loaded after the first build is taken")
     check(addCallsFor(w, CROPS, "WHEAT") == 3, "CAT-071 every build adds the crops that were already there again")
-    check(#w.catCalls == 9, "CAT-071 every build asks for the three categories again")
+    check(#w.catCalls == 9 and w.catCalls[7].name == CROPS and w.catCalls[8].name == BALES
+          and w.catCalls[9].name == PALLETS, "CAT-071 every build asks for the three categories again, by name")
     check(count(w, CROPS) == #CROP_NAMES + 3, "CAT-071 the categories hold no duplicates after three builds")
 end

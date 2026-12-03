@@ -8,7 +8,8 @@ runs the same on the server and on every client and keeps no state of its own.
   `ROADSIDESTAND_CROPS`, `ROADSIDESTAND_BALES` and `ROADSIDESTAND_PALLETS`, each not a base category (second argument
   `false`).
 - **CAT-002** If the game can't create any one of the three, the script logs the error
-  `[RoadsideStand] Could not create fill type categories` and adds no fill type to any category.
+  `[RoadsideStand] Could not create fill type categories`, adds no fill type to any category and logs no accepts line
+  (CAT-060).
 - **CAT-003** A fill type is sellable when it exists, isn't `FillType.UNKNOWN` and has a price per liter above 0. No
   category ever gets a fill type that isn't sellable: no price, a price of 0 or below, or the unknown fill type.
 
@@ -26,7 +27,8 @@ runs the same on the server and on every client and keeps no state of its own.
 - **CAT-014** It gets, when they exist, the fill types `WOODCHIPS`, `LINSEED` (flax), `FLAX_WINDROW`, `HEMP`,
   `HEMP_WINDROW` and `SOYBEANSTRAW` (legume straw); a name the game doesn't know is skipped.
 - **CAT-015** It gets every fill type whose name contains `WINDROW`, `ALFALFA` or `CLOVER` (plain text, upper case,
-  anywhere in the name), so alfalfa and clover from maps and mods are taken.
+  anywhere in the name), so alfalfa and clover from maps and mods are taken. A fill type without a name is skipped by
+  this source.
 - **CAT-016** Without the game's fruit type manager (`g_fruitTypeManager` nil) the fruit sources (CAT-010, CAT-011 and
   the `MOWER` converter) are skipped and the other sources still fill the category.
 - **CAT-017** Each fill type is added to `ROADSIDESTAND_CROPS` once per build, however many sources name it; a source
@@ -47,8 +49,9 @@ runs the same on the server and on every client and keeps no state of its own.
 - **CAT-070** The categories are built again after each of the game's load steps for fill and fruit types:
   `FillTypeManager.loadMapData`, `FillTypeManager.loadModFillTypes` and `FruitTypeManager.loadMapData`. The game's
   function runs first with the same arguments, then the build; the function's (first) return value is passed on.
-- **CAT-071** A later build takes the fill types and fruit types that appeared since the earlier one (a map's or
-  mod's), and adds again the ones that were already there.
+- **CAT-071** A later build asks the game for the three categories again (by the same names, CAT-001), takes the fill
+  types and fruit types that appeared since the earlier one (a map's or mod's), and adds again the ones that were
+  already there.
 - **CAT-080** The script sends no network events, writes nothing to the savegame and adds no console commands or
   keys: every machine builds the same categories from the same mods.
 - **CAT-090** On a dedicated server and on a client, the stand takes a map's or mod's crop and windrow (for example a
