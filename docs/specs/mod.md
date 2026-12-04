@@ -37,6 +37,10 @@ built zip contains. The mod adds one placeable, a roadside selling stand built f
   in modDesc.xml, without the changelog.
 - **MOD-170** The README tells players to put `FS25_RoadsideStand.zip` into their mods folder and, in multiplayer, to
   install it on the server and on every player's game.
+- **MOD-180** The ModHub sheet's version is the version in modDesc.xml, and its "Before uploading" notes name the
+  mod's own languages as they are: the title and the shop name English only, the description English and German.
+- **MOD-190** The README's patch notes and `PATCH_NOTES.md` list the same versions, newest first, and the first one is
+  the version in modDesc.xml.
 
 ## The zip
 - **MOD-200** build.yml sets no `zip-name`, so the build's zip is named after the repository, `FS25_RoadsideStand.zip`,

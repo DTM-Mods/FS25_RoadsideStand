@@ -124,7 +124,12 @@ end
 -- Fill types and fruit types are loaded in several steps (base game, map, mods) whose order isn't
 -- guaranteed, so rebuild the categories after each one. Adding to a category is idempotent.
 -- overwrittenFunction (not appendedFunction) so the original return values are passed through.
-local function rebuildAfter(class, funcName)
+-- A class or function the game doesn't have (renamed in an update) is skipped with a warning.
+local function rebuildAfter(class, className, funcName)
+    if type(class) ~= "table" or type(class[funcName]) ~= "function" then
+        Logging.warning("[RoadsideStand] Can't hook %s.%s, the categories aren't rebuilt after it", className, funcName)
+        return
+    end
     class[funcName] = Utils.overwrittenFunction(class[funcName], function(self, superFunc, ...)
         local result = superFunc(self, ...)
         RoadsideStand.updateCategories()
@@ -132,6 +137,6 @@ local function rebuildAfter(class, funcName)
     end)
 end
 
-rebuildAfter(FillTypeManager, "loadMapData")
-rebuildAfter(FillTypeManager, "loadModFillTypes")
-rebuildAfter(FruitTypeManager, "loadMapData")
+rebuildAfter(FillTypeManager, "FillTypeManager", "loadMapData")
+rebuildAfter(FillTypeManager, "FillTypeManager", "loadModFillTypes")
+rebuildAfter(FruitTypeManager, "FruitTypeManager", "loadMapData")

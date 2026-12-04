@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Roadside Stand |
 | Title German | Verkaufsstand am Straßenrand |
 | Title French | Stand de vente en bord de route |
-| Version | `1` `0` `0` `6` |
+| Version | `1` `0` `0` `7` |
 | Author | DTM Mods, Fennell |
 | Manufacturer | Lizard |
 | Category 1 | Placeable > Selling Points |
@@ -80,4 +80,4 @@ Il paie 100 % du prix de base. Trop vendre d'une même culture fait baisser le p
 - Screenshots for the upload: [`modhub/screenshots/`](screenshots) (1600x900, unedited in-game shots, `1.jpg` first).
 - The building is the base-game Farmers Market (US) model: its i3d is copied into the mod, its props are loaded from the base game, and the shop image is the base game's own (`$data/.../store_farmersMarketUS.png`). ModHub may treat this as a copy of base-game content; a mod-own shop image is likely needed at least. Owner's decision.
 - The store XML brand is `NONE`; the sheet uses `Lizard` as the Manufacturer.
-- Missing translations in the mod itself: the shop name and the modDesc title and description are English only. The German/French texts here do not add them to the mod.
+- Missing translations in the mod itself: the shop name and the modDesc title are English only, and the modDesc description is English and German (no French). The German/French texts here do not add them to the mod.

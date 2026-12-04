@@ -285,7 +285,6 @@
         <i3dMapping id="unloadTriggerLinkNode" node="0>8|0|3" />
         <i3dMapping id="baleTrigger" node="0>8|1|0" />
         <i3dMapping id="palletTrigger" node="0>8|1|1" />
-        <i3dMapping id="baleTriggerAINode" node="0>8|1|2" />
         <i3dMapping id="warningStripes01" node="0>8|1|3" />
         <i3dMapping id="props" node="0>9|0" />
         <i3dMapping id="fillplane_enoki" node="0>10|1|9" />

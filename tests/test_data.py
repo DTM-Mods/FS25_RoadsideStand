@@ -210,6 +210,32 @@ def test_modhub_and_readme():
     check("install it on the server and on every player's game" in README,
           "MOD-170 the README says to install it on the server and every player's game")
 
+    version = MD.findtext("version")
+    m = re.search(r"\| Version \| ((?:`\d+` ?)+)\|", HUB)
+    check(m is not None and ".".join(re.findall(r"`(\d+)`", m.group(1))) == version,
+          "MOD-180 the ModHub sheet's version is modDesc's %s" % version)
+    langs = {"en", "de"} if de(MD.find("description")) else {"en"}
+    check(langs == {"en", "de"} and MD.find("description/fr") is None and MD.find("title/de") is None
+          and all(t.find("de") is None for t in MD.findall("l10n/text")),
+          "MOD-180 modDesc: title and shop name English only, description English and German")
+    before = HUB.split("## Before uploading", 1)[-1]
+    check("the shop name and the modDesc title are English only, and the modDesc description is English and German"
+          in before and "description are English only" not in before,
+          "MOD-180 the ModHub sheet's notes name the mod's languages as they are")
+
+
+def test_patch_notes():
+    version = MD.findtext("version")
+    readme_notes = README.split('alt="Patch notes"', 1)[-1].split('alt="License"', 1)[0]
+    in_readme = re.findall(r"^### (\d+(?:\.\d+)+)\s*$", readme_notes, re.M)
+    in_file = re.findall(r"^## (\d+(?:\.\d+)+)\s*$", read("PATCH_NOTES.md"), re.M)
+    check(in_readme == in_file and len(in_file) >= 7,
+          "MOD-190 the README's patch notes and PATCH_NOTES.md list the same versions (%s / %s)" % (in_readme, in_file))
+    keys = [tuple(int(x) for x in v.split(".")) for v in in_file]
+    check(keys == sorted(keys, reverse=True), "MOD-190 the patch notes are newest first")
+    check(bool(in_file) and in_file[0] == version and in_readme[:1] == [version],
+          "MOD-190 the first patch note is the modDesc version %s" % version)
+
 
 def test_zip():
     build = read(".github/workflows/build.yml")
@@ -390,7 +416,13 @@ def test_mappings():
     check(used > 60 and not missing, "PLACE-400 every node name has an i3d mapping (%d used, missing: %s)"
           % (used, missing))
     wrong = [name for name, p in MAPPINGS.items() if resolve(p) is None or resolve(p).get("name") != name]
-    check(len(MAPPINGS) == 68 and not wrong, "PLACE-410 every i3d mapping points to its node (wrong: %s)" % wrong)
+    check(len(MAPPINGS) == 67 and not wrong, "PLACE-410 every i3d mapping points to its node (wrong: %s)" % wrong)
+    used_names = {v for el in PL.iter() if el.tag != "i3dMapping" for v in el.attrib.values()}
+    unused = sorted(name for name in MAPPINGS if name not in used_names)
+    check(unused == ["farmersMarketUS"], "PLACE-420 every i3d mapping but the root is used (unused: %s)" % unused)
+    check("baleTriggerAINode" not in MAPPINGS and SS.find("baleTrigger").get("aiNode") is None
+          and resolve("0>8|1|2") is not None and resolve("0>8|1|2").get("name") == "baleTriggerAINode",
+          "PLACE-420 the bale trigger has no AI node mapping; the node stays in the i3d")
 
 
 # ------------------------------------------------------------------------------------------------------ SELL

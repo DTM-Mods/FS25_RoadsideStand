@@ -162,6 +162,28 @@ def run_scenarios():
     check(int(g.CHECKS) > 60, "the Lua scenarios ran (%d checks)" % int(g.CHECKS))
 
 
+def test_missing_hooks():
+    """CAT-072: the game without FruitTypeManager and without FillTypeManager.loadModFillTypes."""
+    lua = lupa_rt.LuaRuntime(unpack_returned_tuples=True)
+    lua.execute(STUBS)
+    lua.execute("FruitTypeManager = nil; FillTypeManager.loadModFillTypes = nil")
+    lua.execute(lua_source(SCRIPT))  # must not raise
+    g = lua.globals()
+    warnings = [e["text"] for e in g.LOG.values() if e["level"] == "warning"]
+    want = ["[RoadsideStand] Can't hook FillTypeManager.loadModFillTypes, the categories aren't rebuilt after it",
+            "[RoadsideStand] Can't hook FruitTypeManager.loadMapData, the categories aren't rebuilt after it"]
+    check(warnings == want, "CAT-072 a missing class or function logs one warning each (%s)" % warnings)
+    check(g.FillTypeManager.loadModFillTypes is None and g.FruitTypeManager is None,
+          "CAT-072 nothing is installed for a missing class or function")
+    check(g.FillTypeManager.loadMapData != g.ORIGINALS.ftmMap,
+          "CAT-072 the load step the game has (FillTypeManager.loadMapData) is still wrapped")
+    w = lua.eval("newWorld()")
+    g.useWorld(w)
+    r = g.FillTypeManager.loadMapData(g.FillTypeManager, "a", "b")
+    infos = [e["text"] for e in g.LOG.values() if e["level"] == "info"]
+    check(r == "ftm-map" and len(infos) == 1, "CAT-072 the wrapped load step still runs the game's function and builds")
+
+
 def test_static():
     with open(SCRIPT, encoding="utf-8") as fh:
         src = fh.read()
@@ -175,7 +197,7 @@ def test_static():
 
 
 def main():
-    for t in (run_scenarios, test_static):
+    for t in (run_scenarios, test_missing_hooks, test_static):
         try:
             t()
         except Exception as e:  # a Lua error is a failure, the other test still runs

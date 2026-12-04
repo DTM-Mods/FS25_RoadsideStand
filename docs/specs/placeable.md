@@ -50,3 +50,5 @@ i3d mappings; what it buys is the SELL area.
 - **PLACE-400** Every node name the placeable XML uses (node, startNode, endNode, widthNode, heightNode, linkNode,
   teleportNode, triggerNode, exactFillRootNode, aiNode) has an i3d mapping.
 - **PLACE-410** Every i3d mapping points to the node of the same name in `roadsideStand.i3d`.
+- **PLACE-420** Every i3d mapping except the root (`farmersMarketUS`) is used by the placeable XML. The bale trigger
+  has no AI node mapping: the game's bale trigger reads no `aiNode`, so `baleTriggerAINode` stays in the i3d unused.

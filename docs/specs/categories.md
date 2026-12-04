@@ -52,6 +52,9 @@ runs the same on the server and on every client and keeps no state of its own.
 - **CAT-071** A later build asks the game for the three categories again (by the same names, CAT-001), takes the fill
   types and fruit types that appeared since the earlier one (a map's or mod's), and adds again the ones that were
   already there.
+- **CAT-072** A load step whose manager class or function the game doesn't have (renamed or removed in a game
+  update) is not wrapped: the script logs the warning `[RoadsideStand] Can't hook <Class>.<function>, the categories
+  aren't rebuilt after it`, installs nothing for it, and still wraps the other load steps.
 - **CAT-080** The script sends no network events, writes nothing to the savegame and adds no console commands or
   keys: every machine builds the same categories from the same mods.
 - **CAT-090** On a dedicated server and on a client, the stand takes a map's or mod's crop and windrow (for example a
